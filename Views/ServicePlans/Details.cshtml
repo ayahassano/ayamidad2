@@ -1,0 +1,25 @@
+﻿@model Assignment1.Models.ServicePlan
+
+@{
+    ViewData["Title"] = "تفاصيل الخطة";
+}
+
+<h2>تفاصيل الخطة</h2>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-2">اسم الخطة</dt>
+    <dd class="col-sm-10">@Model.PlanName</dd>
+
+    <dt class="col-sm-2">السعر</dt>
+    <dd class="col-sm-10">@Model.Price</dd>
+
+    <dt class="col-sm-2">السرعة</dt>
+    <dd class="col-sm-10">@Model.SpeedMbps Mbps</dd>
+
+    <dt class="col-sm-2">مفعلة</dt>
+    <dd class="col-sm-10">@(Model.IsActive ? "نعم" : "لا")</dd>
+</dl>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">تعديل</a>
+<a asp-action="Index" class="btn btn-secondary">رجوع</a>

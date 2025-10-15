@@ -1,0 +1,19 @@
+﻿@model Assignment1.Models.Payment
+
+@{
+    ViewData["Title"] = "تفاصيل الدفعة";
+}
+
+<h2>تفاصيل الدفعة</h2>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-2">المبلغ</dt>
+    <dd class="col-sm-10">@Model.Amount</dd>
+
+    <dt class="col-sm-2">تاريخ الدفع</dt>
+    <dd class="col-sm-10">@Model.PaymentDate.ToShortDateString()</dd>
+</dl>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">تعديل</a>
+<a asp-action="Index" class="btn btn-secondary">رجوع</a>

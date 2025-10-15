@@ -1,0 +1,36 @@
+﻿@model IEnumerable<Assignment1.Models.ServicePlan>
+
+@{
+    ViewData["Title"] = "قائمة خطط الخدمة";
+}
+
+<h2>قائمة خطط الخدمة</h2>
+<a asp-action="Create" class="btn btn-primary">إضافة خطة جديدة</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>اسم الخطة</th>
+            <th>السعر</th>
+            <th>السرعة</th>
+            <th>مفعلة</th>
+            <th>إجراءات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.PlanName</td>
+                <td>@item.Price</td>
+                <td>@item.SpeedMbps Mbps</td>
+                <td>@(item.IsActive ? "✔" : "✖")</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id">تفاصيل</a> |
+                    <a asp-action="Edit" asp-route-id="@item.Id">تعديل</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">حذف</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

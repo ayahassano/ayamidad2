@@ -1,0 +1,19 @@
+﻿@model Assignment1.Models.Hardware
+
+@{
+    ViewData["Title"] = "تفاصيل الجهاز";
+}
+
+<h2>تفاصيل الجهاز</h2>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-2">الرقم التسلسلي</dt>
+    <dd class="col-sm-10">@Model.SerialNumber</dd>
+
+    <dt class="col-sm-2">تاريخ التسليم</dt>
+    <dd class="col-sm-10">@Model.DeliveryDate.ToShortDateString()</dd>
+</dl>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">تعديل</a>
+<a asp-action="Index" class="btn btn-secondary">رجوع</a>

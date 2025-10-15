@@ -1,0 +1,23 @@
+﻿@model Assignment1.Models.Customer
+
+@{
+    ViewData["Title"] = "تفاصيل العميل";
+}
+
+<h2>تفاصيل العميل</h2>
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-2">الاسم الكامل</dt>
+        <dd class="col-sm-10">@Model.FullName</dd>
+
+        <dt class="col-sm-2">البريد الإلكتروني</dt>
+        <dd class="col-sm-10">@Model.Email</dd>
+
+        <dt class="col-sm-2">رقم الهاتف</dt>
+        <dd class="col-sm-10">@Model.Phone</dd>
+    </dl>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">تعديل</a>
+<a asp-action="Index" class="btn btn-secondary">رجوع</a>

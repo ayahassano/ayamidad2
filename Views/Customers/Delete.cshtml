@@ -1,0 +1,20 @@
+﻿@model Assignment1.Models.Customer
+
+@{
+    ViewData["Title"] = "حذف عميل";
+}
+
+<h2>حذف عميل</h2>
+
+<h3>هل أنت متأكد أنك تريد حذف هذا العميل؟</h3>
+<div>
+    <h4>@Model.FullName</h4>
+    <p>@Model.Email</p>
+    <p>@Model.Phone</p>
+</div>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">حذف</button>
+    <a asp-action="Index" class="btn btn-secondary">إلغاء</a>
+</form>

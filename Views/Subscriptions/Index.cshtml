@@ -1,0 +1,37 @@
+﻿@model IEnumerable<Assignment1.Models.Subscription>
+
+<h2>قائمة الاشتراكات</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">إضافة اشتراك جديد</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>العميل</th>
+            <th>الخطة</th>
+            <th>تاريخ البداية</th>
+            <th>تاريخ النهاية</th>
+            <th>الحالة</th>
+            <th>إجراءات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Customer.FullName</td>
+                <td>@item.ServicePlan.PlanName</td>
+                <td>@item.StartDate.ToShortDateString()</td>
+                <td>@item.EndDate?.ToShortDateString()</td>
+                <td>@item.Status</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning">تعديل</a>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info">تفاصيل</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger">حذف</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

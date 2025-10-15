@@ -1,0 +1,30 @@
+﻿@model IEnumerable<Assignment1.Models.Hardware>
+
+<h2>قائمة الأجهزة</h2>
+<a asp-action="Create" class="btn btn-primary">إضافة جهاز جديد</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>العميل</th>
+            <th>الرقم التسلسلي</th>
+            <th>تاريخ التسليم</th>
+            <th>إجراءات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Customer.FullName</td>
+                <td>@item.SerialNumber</td>
+                <td>@item.DeliveryDate.ToShortDateString()</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">تفاصيل</a>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">تعديل</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">حذف</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

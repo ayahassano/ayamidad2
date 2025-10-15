@@ -1,0 +1,31 @@
+﻿@model Assignment1.Models.Bill
+
+<h2>إضافة فاتورة جديدة</h2>
+
+<form asp-action="Create">
+    <div class="form-group">
+        <label>العميل</label>
+        <select asp-for="CustomerId" class="form-control" asp-items="ViewBag.CustomerId"></select>
+    </div>
+
+    <div class="form-group">
+        <label>المبلغ الإجمالي</label>
+        <input asp-for="TotalAmount" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>تاريخ الاستحقاق</label>
+        <input asp-for="DueDate" type="date" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>الحالة</label>
+        <select asp-for="Status" class="form-control">
+            <option value="مدفوعة">مدفوعة</option>
+            <option value="غير مدفوعة">غير مدفوعة</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">حفظ</button>
+    <a asp-action="Index" class="btn btn-secondary">رجوع</a>
+</form>

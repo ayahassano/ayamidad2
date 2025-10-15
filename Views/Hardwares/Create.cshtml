@@ -1,0 +1,23 @@
+﻿@model Assignment1.Models.Hardware
+
+<h2>إضافة جهاز جديد</h2>
+
+<form asp-action="Create">
+    <div class="form-group">
+        <label>العميل</label>
+        <select asp-for="CustomerId" class="form-control" asp-items="ViewBag.CustomerId"></select>
+    </div>
+
+    <div class="form-group">
+        <label>الرقم التسلسلي</label>
+        <input asp-for="SerialNumber" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>تاريخ التسليم</label>
+        <input asp-for="DeliveryDate" type="date" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">حفظ</button>
+    <a asp-action="Index" class="btn btn-secondary">رجوع</a>
+</form>
